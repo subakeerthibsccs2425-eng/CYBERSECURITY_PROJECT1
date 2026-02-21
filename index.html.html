@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Safety Checker</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #141e30, #243b55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    color: white;
+}
+
+.container {
+    background: #1f2a40;
+    padding: 30px;
+    border-radius: 10px;
+    width: 300px;
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 5px;
+    border: none;
+}
+
+.strength-bar {
+    height: 10px;
+    width: 100%;
+    background: #ccc;
+    margin-top: 15px;
+    border-radius: 5px;
+}
+
+.strength-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 5px;
+}
+
+#strength-text {
+    margin-top: 10px;
+    font-weight: bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+<h2>Password Safety Checker</h2>
+
+<input type="password" id="password" placeholder="Enter password" onkeyup="checkStrength()">
+
+<div class="strength-bar">
+<div id="strength-fill" class="strength-fill"></div>
+</div>
+
+<p id="strength-text"></p>
+</div>
+
+<script>
+function checkStrength() {
+
+var password = document.getElementById("password").value;
+var strengthFill = document.getElementById("strength-fill");
+var strengthText = document.getElementById("strength-text");
+
+var strength = 0;
+
+if (password.length >= 8) strength++;
+if (/[A-Z]/.test(password)) strength++;
+if (/[0-9]/.test(password)) strength++;
+if (/[@#$%^&*]/.test(password)) strength++;
+
+if (strength <= 1) {
+    strengthFill.style.width = "33%";
+    strengthFill.style.background = "red";
+    strengthText.innerHTML = "Weak Password ❌";
+}
+else if (strength == 2 || strength == 3) {
+    strengthFill.style.width = "66%";
+    strengthFill.style.background = "orange";
+    strengthText.innerHTML = "Medium Password ⚠";
+}
+else {
+    strengthFill.style.width = "100%";
+    strengthFill.style.background = "green";
+    strengthText.innerHTML = "Strong Password 💪";
+}
+}
+</script>
+
+</body>
+</html>
